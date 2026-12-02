@@ -33,7 +33,7 @@ async function loadCheckIns() {
     checkIns = await requestJson("/api/check-ins");
     renderHistory();
     updateDashboard();
-    updateWeeklyInsights();
+    loadWeeklySummary();
     loadFormForDate();
   } catch (error) {
     showMessage("Could not load shared records: " + error.message, "warning");
@@ -93,8 +93,8 @@ async function saveCheckIn(event) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
-    await loadCheckIns();
     showMessage("Check-in saved.", "success");
+    await loadCheckIns(); // si falla, su aviso reemplaza este mensaje
   } catch (error) {
     showMessage(error.message, "danger");
   } finally {
@@ -108,8 +108,8 @@ async function saveCheckIn(event) {
 async function deleteCheckIn(date) {
   try {
     await requestJson("/api/check-ins/" + date, { method: "DELETE" });
-    await loadCheckIns();
     showMessage("Check-in deleted.", "success");
+    await loadCheckIns(); // si falla, su aviso reemplaza este mensaje
   } catch (error) {
     showMessage(error.message, "danger");
   }
@@ -191,10 +191,6 @@ function updateDashboard() {
   updateMissionStatus();
 }
 
-function calendarDate(date) {
-  return new Date(date + "T00:00:00");
-}
-
 function dateString(date) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -202,91 +198,53 @@ function dateString(date) {
   return year + "-" + month + "-" + day;
 }
 
-function averageFor(days, field) {
-  let total = 0;
-  let count = 0;
-  for (const day of days) {
-    if (day[field] !== null && day[field] !== undefined) {
-      total += day[field];
-      count++;
-    }
+// pedir el resumen de la semana al servidor y mostrarlo
+async function loadWeeklySummary() {
+  if (!dateInput.value) return;
+  try {
+    const summary = await requestJson("/api/check-ins/summary?date=" + dateInput.value);
+    document.querySelector("#weekly-sleep").textContent =
+        "Average: " + (summary.sleep.average === null ? "No records" : summary.sleep.average + " hours");
+    document.querySelector("#weekly-water").textContent =
+        "Average: " + (summary.water.average === null ? "No records" : summary.water.average + " glasses");
+    document.querySelector("#weekly-mood").textContent =
+        "Most common: " + (summary.mood.common.length === 0 ? "No records" : summary.mood.common.join(" / "));
+    document.querySelector("#weekly-sleep-days").textContent = summary.sleep.days + " of 7 days recorded";
+    document.querySelector("#weekly-water-days").textContent = summary.water.days + " of 7 days recorded";
+    document.querySelector("#weekly-mood-days").textContent = summary.mood.days + " of 7 days recorded";
+
+    const bars = document.querySelector("#week-bars");
+    bars.textContent = "";
+    summary.days.forEach(function (day) {
+      const column = document.createElement("div");
+      column.className = "week-bar-column";
+      const bar = document.createElement("div");
+      bar.className = "week-bar";
+      bar.style.height = Math.max(8, day.habits * 25) + "%";
+      bar.setAttribute("aria-label", day.date + ": " + day.habits + " habits recorded");
+      const label = document.createElement("span");
+      label.textContent = day.date.slice(5);
+      column.append(bar, label);
+      bars.appendChild(column);
+    });
+  } catch (error) {
+    showMessage("Could not load the weekly summary: " + error.message, "warning");
   }
-  if (count === 0) return "No records";
-  return String(Number((total / count).toFixed(1)));
 }
 
-
-// calcular stats de la semana
-function updateWeeklyInsights() {
-  if (!dateInput.value) return;
-  const endDate = calendarDate(dateInput.value);
-  const week = [];
-  for (let offset = 6; offset >= 0; offset -= 1) {
-    const day = new Date(endDate);
-    day.setDate(endDate.getDate() - offset);
-    const date = dateString(day);
-    let record = checkIns.find(function (checkIn) {
-      return checkIn.date === date;
-    });
-    if (!record) {
-      record = {
-        date: date,
-        sleepHours: null,
-        waterGlasses: null,
-        movementMinutes: null,
-        mood: null
-      };
-    }
-    week.push(record);
+// pedir el clima de hoy (api externa por medio de nuestro servidor)
+async function loadWeather() {
+  const weatherText = document.querySelector("#weather-text");
+  const weatherSuggestion = document.querySelector("#weather-suggestion");
+  try {
+    const weather = await requestJson("/api/weather");
+    weatherText.textContent = weather.city + ": " + weather.temperature + " °C, " + weather.description +
+        " · Sunrise " + weather.sunrise + " · Sunset " + weather.sunset;
+    weatherSuggestion.textContent = weather.suggestion;
+  } catch (error) {
+    weatherText.textContent = "Weather is not available right now.";
+    weatherSuggestion.textContent = "";
   }
-  let sleepDays = 0;
-  let waterDays = 0;
-  let moodDays = 0;
-  const moodCounts = {};
-  for (const day of week) {
-    if (day.sleepHours !== null) sleepDays++;
-    if (day.waterGlasses !== null) waterDays++;
-    if (day.mood) {
-      moodDays++;
-      if (!moodCounts[day.mood]) moodCounts[day.mood] = 0;
-      moodCounts[day.mood]++;
-    }
-  }
-
-  let maxMood = 0;
-  let commonMoods = [];
-  for (const mood in moodCounts) {
-    if (moodCounts[mood] > maxMood) {
-      maxMood = moodCounts[mood];
-      commonMoods = [mood];
-    } else if (moodCounts[mood] === maxMood) {
-      commonMoods.push(mood);
-    }
-  }
-  document.querySelector("#weekly-sleep").textContent =
-      "Average: " + averageFor(week, "sleepHours") + (sleepDays ? " hours" : "");
-  document.querySelector("#weekly-water").textContent =
-      "Average: " + averageFor(week, "waterGlasses") + (waterDays ? " glasses" : "");
-  document.querySelector("#weekly-sleep-days").textContent = sleepDays + " of 7 days recorded";
-  document.querySelector("#weekly-water-days").textContent = waterDays + " of 7 days recorded";
-  document.querySelector("#weekly-mood").textContent =
-      "Most common: " + (maxMood === 0 ? "No records" : commonMoods.join(" / "));
-  document.querySelector("#weekly-mood-days").textContent = moodDays + " of 7 days recorded";
-  const bars = document.querySelector("#week-bars");
-  bars.textContent = "";
-  week.forEach(function (day) {
-    const count = countHabits(day);
-    const column = document.createElement("div");
-    column.className = "week-bar-column";
-    const bar = document.createElement("div");
-    bar.className = "week-bar";
-    bar.style.height = Math.max(8, count * 25) + "%";
-    bar.setAttribute("aria-label", day.date + ": " + count + " habits recorded");
-    const label = document.createElement("span");
-    label.textContent = day.date.slice(5);
-    column.append(bar, label);
-    bars.appendChild(column);
-  });
 }
 
 function updateMissionStatus() {
@@ -328,8 +286,8 @@ async function updateMission(mission, completed) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
-    await loadCheckIns();
     showMessage("Mission updated.", "success");
+    await loadCheckIns(); // si falla, su aviso reemplaza este mensaje
   } catch (error) {
     showMessage(error.message, "danger");
   }
@@ -345,7 +303,7 @@ form.addEventListener("submit", saveCheckIn);
 function updateSelectedDate() {
   loadFormForDate();
   updateDashboard();
-  updateWeeklyInsights();
+  loadWeeklySummary();
 }
 
 dateInput.addEventListener("change", updateSelectedDate);
@@ -366,3 +324,4 @@ window.addEventListener("resize", updateStickyScore);
 dateInput.value = getToday();
 updateStickyScore();
 loadCheckIns();
+loadWeather();
