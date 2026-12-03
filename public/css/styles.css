@@ -2,15 +2,28 @@
 body {
   background-color: #ffffff;
   color: #082c59;
-  font-family: Arial, sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 .bg-primary {
   background-color: #082c59 !important;
 }
 
+.navbar {
+  box-shadow: 0 4px 16px rgba(8, 44, 89, 0.14);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.nav-link {
+  font-size: 14px;
+}
+
 .section {
-  padding: 70px 0;
+  padding: 84px 0;
 }
 
 section[id] {
@@ -21,62 +34,63 @@ section[id] {
   background-color: #f2f6f7;
 }
 
-.section-dark {
-  background-color: #061f40;
-  color: #ffffff;
+.dashboard {
+  padding: 96px 0 84px;
+  background-color: #edf5f0;
 }
 
-.dashboard {
-  padding: 90px 0;
+#insights {
+  background-color: #f7f9fc;
 }
 
 .small-title {
+  margin-bottom: 12px;
   color: #4d8069;
   font-size: 12px;
-  font-weight: bold;
+  font-weight: 700;
   letter-spacing: 2px;
 }
 
 h1 {
-  font-size: 64px;
-  font-weight: bold;
+  margin-bottom: 20px;
+  font-size: clamp(42px, 6vw, 64px);
+  font-weight: 700;
+  line-height: 1.08;
 }
 
 h1 span {
-  color: #79aa91;
+  color: #4d8069;
 }
 
 h2 {
-  margin-bottom: 25px;
-  font-size: 42px;
-  font-weight: bold;
+  margin-bottom: 16px;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 700;
+  letter-spacing: -1px;
 }
 
 h3 {
-  font-size: 22px;
-  font-weight: bold;
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .dashboard p,
 .section p {
   color: #48657b;
-  font-size: 17px;
-  line-height: 1.5;
-}
-
-.section-dark p {
-  color: #d6e3e9;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 .score-card {
   padding: 30px;
   border-radius: 20px;
-  background-color: #f2f6f7;
-  color: #082c59;
+  background-color: #082c59;
+  color: #ffffff;
+  box-shadow: 0 16px 36px rgba(8, 44, 89, 0.16);
 }
 
 .score-card p {
-  color: #48657b;
+  color: #d6e3e9;
 }
 
 .score-card strong {
@@ -91,15 +105,15 @@ h3 {
 }
 
 .score-card .progress-bar {
-  background-color: #082c59;
+  background-color: #79aa91;
 }
 
 .info-card {
-  margin-top: 15px;
+  height: 100%;
   padding: 20px;
-  border: 1px solid #d6e1e5;
-  border-radius: 12px;
+  border-radius: 14px;
   background-color: #ffffff;
+  box-shadow: 0 8px 22px rgba(8, 44, 89, 0.07);
 }
 
 .info-card strong,
@@ -108,44 +122,46 @@ h3 {
 }
 
 .info-card strong {
-  font-size: 20px;
+  font-size: 19px;
 }
 
 .info-card span {
+  margin-top: 4px;
   color: #48657b;
   font-size: 14px;
 }
 
 .card {
-  border: 1px solid #d6e1e5;
-  border-radius: 12px;
+  border: 0;
+  border-radius: 16px;
+  background-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(8, 44, 89, 0.07);
 }
 
-.message {
-  padding: 18px;
-  border-left: 5px solid #79aa91;
+.card h3 {
+  margin-bottom: 12px;
+}
+
+.card p {
+  margin-bottom: 18px;
+}
+
+.card a {
+  color: #286448;
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+#weather-card {
+  margin-top: 24px;
+  padding: 24px !important;
   background-color: #e6f0eb;
+  box-shadow: none;
+}
+
+#weather-card h3 {
   color: #082c59;
-}
-
-.message strong {
-  color: #4d8069;
-}
-
-.privacy-card {
-  height: 100%;
-  padding: 20px;
-  border-radius: 12px;
-  background-color: #163a62;
-}
-
-.privacy-card h3 {
-  color: #ffffff;
-}
-
-.privacy-card p {
-  font-size: 14px;
-  color: #d6e3e9;
 }
 
 .week-bars {
@@ -154,9 +170,9 @@ h3 {
   gap: 12px;
   min-height: 150px;
   padding: 16px;
-  border: 1px solid #d6e1e5;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #ffffff;
+  box-shadow: 0 8px 24px rgba(8, 44, 89, 0.07);
 }
 
 .week-bar-column {
@@ -176,7 +192,6 @@ h3 {
   min-height: 8px;
   border-radius: 6px 6px 0 0;
   background: #79aa91;
-  transition: height 0.2s ease;
 }
 
 .btn-primary,
@@ -206,33 +221,37 @@ h3 {
 }
 
 footer {
-  background-color: #f2f6f7;
-  color: #48657b;
+  padding: 32px 0 !important;
+  background-color: #082c59;
+  color: #d6e3e9;
 }
 
-footer strong {
-  color: #082c59;
-}
-
+footer strong,
 footer .btn-link {
-  color: #082c59;
+  color: #ffffff;
 }
 
 @media screen and (max-width: 767px) {
   .section,
   .dashboard {
-    padding: 50px 0;
+    padding: 56px 0;
   }
 
-  h1 {
-    font-size: 46px;
-  }
-
-  h2 {
-    font-size: 34px;
+  .dashboard .row.align-items-center > div + div {
+    margin-top: 24px;
   }
 
   .score-card {
-    margin-top: 25px;
+    padding: 24px;
+  }
+
+  .navbar .container {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .card,
+  .info-card {
+    width: 100%;
   }
 }
