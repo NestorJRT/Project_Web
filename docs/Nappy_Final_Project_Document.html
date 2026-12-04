@@ -1,337 +1,144 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nappy — Final Project Document</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nappy | Final Project</title>
 <style>
-  :root {
-    --ink: #082c59;
-    --text: #1f2a3d;
-    --muted: #5f6b80;
-    --teal: #16a693;
-    --mint: #e8f7f3;
-    --sky: #eef3fb;
-    --line: #dde4ee;
-    --paper: #ffffff;
-    --bg: #f5f7fa;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 15px/1.6 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  }
-  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 60px; }
-  a { color: var(--ink); }
-  h1, h2, h3 { color: var(--ink); line-height: 1.2; }
-  h2 { font-size: 1.55rem; letter-spacing: -0.02em; margin: 0 0 6px; }
-  h3 { font-size: 1.02rem; margin: 22px 0 6px; }
-  p { margin: 8px 0; }
-  ul { margin: 8px 0; padding-left: 20px; }
-  li { margin: 4px 0; }
-  .cover, .section {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 34px 38px;
-  }
-  .section { margin-top: 20px; }
-  .eyebrow { color: var(--teal); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
-  .cover h1 { font-size: 2.9rem; letter-spacing: -0.04em; margin: 10px 0 8px; }
-  .cover .lead { font-size: 1.08rem; color: var(--muted); max-width: 640px; }
-  .meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
-  .meta div { background: var(--sky); border-radius: 12px; padding: 12px 14px; font-size: 0.88rem; }
-  .meta strong { display: block; color: var(--ink); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
-  .tag { font-size: 0.72rem; font-weight: 600; color: var(--ink); background: var(--mint); border-radius: 999px; padding: 3px 10px; }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-  .card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-  .card h4 { margin: 0 0 4px; color: var(--ink); font-size: 0.95rem; }
-  .card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
-  .note { background: var(--mint); border-left: 3px solid var(--teal); border-radius: 0 10px 10px 0; padding: 12px 16px; margin: 14px 0; font-size: 0.9rem; }
-  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.86rem; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--ink); font-weight: 600; background: var(--sky); }
-  td.num, th.num { text-align: right; white-space: nowrap; }
-  .ok { color: #0f7a5c; font-weight: 600; }
-  .small { font-size: 0.8rem; color: var(--muted); }
-  .refs li { font-size: 0.78rem; color: var(--muted); word-break: break-word; }
-  footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 26px; }
-
-  @media (max-width: 640px) {
-    .cover, .section { padding: 24px 20px; }
-    .cover h1 { font-size: 2.2rem; }
-    .meta, .grid { grid-template-columns: 1fr; }
-  }
-
-  @page { size: A4; margin: 14mm; }
+  :root { --navy:#0b315f; --ink:#24364b; --muted:#63758a; --teal:#159b86; --mint:#eaf6f2; --sky:#edf3fa; --line:#dbe5ee; --paper:#fff; --sand:#f7f6f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#e9eef2; color:var(--ink); font:11pt/1.48 Arial, Helvetica, sans-serif; }
+  .page { width:100%; min-height:273mm; margin:0 auto 14px; padding:0; position:relative; background:var(--paper); }
+  h1,h2,h3,p { margin-top:0; }
+  h1,h2,h3 { color:var(--navy); line-height:1.15; }
+  h1 { font-size:36pt; letter-spacing:-1.5pt; margin:5mm 0 2mm; }
+  h2 { font-size:22pt; letter-spacing:-.5pt; margin:2mm 0 4mm; }
+  h3 { font-size:12pt; margin:0 0 2mm; }
+  p { margin-bottom:3mm; }
+  .lead { color:#526980; font-size:14pt; line-height:1.4; max-width:160mm; }
+  .hero { overflow:hidden; border-radius:5mm; border:1px solid var(--line); box-shadow:0 2mm 7mm #0b315f12; margin:5mm 0 3mm; }
+  .hero img { width:100%; display:block; }
+  .caption { font-size:8pt; color:var(--muted); margin:0 0 4mm; }
+  .summary { display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm; margin:4mm 0; }
+  .stat { background:var(--sky); border-radius:3mm; padding:3mm 4mm; }
+  .stat strong { display:block; color:var(--navy); font-size:11pt; }
+  .stat span { font-size:8.5pt; color:var(--muted); }
+  .callout { background:var(--mint); border-left:1.1mm solid var(--teal); padding:3mm 4mm; border-radius:0 3mm 3mm 0; margin:3mm 0; }
+  .callout p:last-child { margin-bottom:0; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:3mm; }
+  .card { border:1px solid var(--line); border-radius:3mm; padding:3mm 4mm; }
+  .card p { color:var(--muted); font-size:9.5pt; margin:0; }
+  .card .num { display:inline-block; color:var(--teal); font-weight:700; font-size:8pt; margin-bottom:1mm; }
+  .product-row { display:grid; grid-template-columns:1.1fr .9fr; gap:5mm; align-items:start; }
+  .mini-shot { border:1px solid var(--line); border-radius:3mm; overflow:hidden; margin:1mm 0 0; }
+  .mini-shot img { width:100%; display:block; }
+  .flow { display:flex; align-items:stretch; gap:2mm; margin:4mm 0 3mm; }
+  .flow .step { flex:1; text-align:center; background:var(--navy); color:white; border-radius:3mm; padding:3mm 2mm; font-size:9pt; font-weight:700; }
+  .flow .arrow { align-self:center; color:var(--teal); font-size:16pt; font-weight:bold; }
+  .stack { display:grid; grid-template-columns:repeat(4,1fr); gap:2.5mm; margin:3mm 0 4mm; }
+  .stack div { background:var(--sky); border-radius:3mm; padding:2.5mm; text-align:center; color:var(--navy); font-size:9pt; font-weight:700; }
+  .stack span { display:block; color:var(--muted); font-size:7.5pt; font-weight:400; margin-top:1mm; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:5mm; }
+  .list { margin:1mm 0 0; padding-left:4.5mm; }
+  .list li { margin:0 0 2mm; }
+  .tag { display:inline-block; color:var(--navy); background:var(--mint); border-radius:99px; padding:1mm 2.5mm; font-size:7.5pt; font-weight:700; margin-right:1mm; }
+  .timeline { display:grid; grid-template-columns:repeat(4,1fr); gap:2mm; margin:3mm 0 4mm; }
+  .timeline div { border-top:1mm solid var(--teal); background:#f4f8fa; padding:2.5mm; font-size:8.5pt; }
+  .timeline b { display:block; color:var(--navy); font-size:9pt; }
+  .refs { color:var(--muted); font-size:7.7pt; line-height:1.4; margin:1mm 0 0; padding-left:4mm; }
+  .page-content { padding:4mm 0 10mm; }
+  .project-name { color:var(--navy); font-size:26pt; line-height:1.1; font-weight:800; letter-spacing:-.7pt; margin:0 0 1.5mm; }
+  .authors { color:var(--muted); font-size:10pt; margin:0 0 5mm; }
+  .keep { break-inside:avoid; }
+  @page { size:A4; margin:12mm; }
   @media print {
-    body { background: #fff; font-size: 12.5px; }
-    main { padding: 0; max-width: none; }
-    .cover, .section { border: 1px solid var(--line); padding: 22px 26px; break-inside: auto; }
-    .card, tr, .note { break-inside: avoid; }
-    h2, h3 { break-after: avoid; }
-    .section { margin-top: 14px; }
-    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background:#fff; font-size:10pt; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .page { height:273mm; min-height:273mm; margin:0; break-after:page; page-break-after:always; }
+    .page:last-child { break-after:auto; page-break-after:auto; }
   }
 </style>
 </head>
 <body>
-<main>
 
-  <!-- Cover -->
-  <section class="cover">
-    <div class="eyebrow">Final Project Document · SDG 3 Good Health and Well-Being</div>
-    <h1>Nappy</h1>
-    <p class="lead">A responsive web application that helps university students record four daily habits (sleep, water, movement, and mood), see their week, and choose one small action to improve.</p>
-    <div class="meta">
-      <div><strong>Team (Group 6)</strong>Néstor Ramírez · Álvaro Pérez</div>
-      <div><strong>Course</strong>Web Application Development · Fall 2026</div>
-      <div><strong>Live site</strong><a href="https://project-web-orpin-pi.vercel.app">project-web-orpin-pi.vercel.app</a></div>
-      <div><strong>Repository</strong><a href="https://github.com/NestorJRT/Project_Web">github.com/NestorJRT/Project_Web</a></div>
+<section class="page">
+  <div class="page-content">
+    <h1 class="project-name">Nappy</h1>
+    <p class="authors">Álvaro Pérez · Néstor Ramírez</p>
+    <p class="lead">Nappy helps university students notice patterns in sleep, water, movement and mood, then choose one small action for the day.</p>
+    <figure class="hero"><img src="assets/nappy-dashboard.png" alt="Nappy dashboard showing daily tracking progress and four habit summaries"></figure>
+    <p class="caption">The live dashboard brings four daily habits together. This public classroom demo contains fictional shared data.</p>
+    <div class="summary">
+      <div class="stat"><strong>4 habits</strong><span>Sleep · water · movement · mood</span></div>
+      <div class="stat"><strong>One check-in</strong><span>Optional fields, at least one entry</span></div>
+      <div class="stat"><strong>One next step</strong><span>A small, achievable daily mission</span></div>
     </div>
-    <p class="small" style="margin-top:18px">Each section is labelled with the learning outcomes (RA) and competencies (CD) it addresses.</p>
-  </section>
+    <div class="callout"><p><b>The problem:</b> students often track habits in separate apps, or not at all. Nappy puts a simple daily check-in and a week-at-a-glance summary in one responsive page.</p></div>
+  </div>
+</section>
 
-  <!-- 1. Problem and solution -->
-  <section class="section">
-    <div class="eyebrow">01 · Problem and solution design</div>
-    <h2>Small habits, visible patterns</h2>
-    <div class="tags"><span class="tag">RA3 · CD1</span></div>
+<section class="page">
+  <div class="page-content">
+    <div class="product-row">
+      <div>
+        <div class="grid">
+          <div class="card"><span class="num">01</span><h3>Record</h3><p>Log any of four habits. A saved day can be edited or deleted.</p></div>
+          <div class="card"><span class="num">02</span><h3>Notice</h3><p>See weekly averages, recorded days and the most common mood.</p></div>
+          <div class="card"><span class="num">03</span><h3>Choose</h3><p>Pick one sleep, water or movement mission and mark it complete.</p></div>
+          <div class="card"><span class="num">04</span><h3>Find support</h3><p>Open official IMSS resources for sleep, hydration and mental well-being.</p></div>
+        </div>
+        <div class="callout"><p><b>Honest progress:</b> the 0–100 indicator rewards recording habits; it is not a health score. Missing days are excluded from averages, and a recorded zero stays distinct from no entry.</p></div>
+      </div>
+      <div>
+        <figure class="mini-shot"><img src="assets/nappy-checkin.png" alt="Nappy daily check-in form with fields for date, sleep, water and movement"></figure>
+        <p class="caption">The check-in is designed for a quick, phone-friendly entry.</p>
+      </div>
+    </div>
+    <h3>How a check-in becomes a weekly view</h3>
+    <div class="flow"><div class="step">Daily check-in</div><span class="arrow">›</span><div class="step">Validated API</div><span class="arrow">›</span><div class="step">MongoDB</div><span class="arrow">›</span><div class="step">Weekly summary</div></div>
+    <p class="small">The responsive page sends JSON to an Express server. Server-side validation protects each record; a date-range query returns the selected seven-day summary. Open-Meteo supplies weather context for movement suggestions.</p>
+    <h3>Built with familiar, lightweight tools</h3>
+    <div class="stack"><div>HTML · CSS · JS<span>Responsive interface</span></div><div>Node.js · Express<span>API and validation</span></div><div>MongoDB Atlas<span>Persistent records</span></div><div>Vercel · Open-Meteo<span>Hosting and weather</span></div></div>
+    <p class="small">The app has no login in its classroom beta. The shared demo uses fictional data, and visitors are told not to enter personal information.</p>
+  </div>
+</section>
 
-    <p><strong>Problem.</strong> Students sleep less, forget to drink water, and spend long hours sitting. They rarely connect these habits with their energy and mood. Existing apps are often complex or split by habit, which is discouraging. Our guiding question was: <em>how can we help students track and understand essential well-being habits without making self-care feel overwhelming?</em></p>
-    <p><strong>Users.</strong> Students aged 18 to 30 with little free time.</p>
-
-    <h3>What Nappy does</h3>
+<section class="page">
+  <div class="page-content">
+    <div class="two-col">
+      <div>
+        <h3>Privacy and health</h3>
+        <ul class="list">
+          <li>Sleep, movement and mood may reveal sensitive health information. The beta has no accounts and uses fictional shared data.</li>
+          <li>Before real personal data is collected, the project needs informed written consent, a privacy notice, security controls and a way to exercise ARCO rights.</li>
+          <li>Nappy is a habit-awareness tool, not a medical device: it does not diagnose or recommend treatment. The interface points to professional resources.</li>
+        </ul>
+        <h3 style="margin-top:4mm">Accessibility and safety</h3>
+        <p>Inputs are labelled, keyboard use is supported, status updates are announced, and the layout adapts to phone screens. The movement prompt encourages a small walk; WHO guidance gives context, not a personal prescription.</p>
+      </div>
+      <div>
+        <h3>Cost and resource use</h3>
+        <div class="callout"><p><b>Today:</b> $0 operating cost using free, non-commercial plans.</p><p><b>Next stage:</b> the source estimate for a public non-commercial version with accounts is about $107/year. A commercial launch needs paid plans.</p></div>
+        <p>The site measured about 62 KB on a first visit. It avoids heavy media and chart libraries; summaries query only seven days. The project estimates approximately 0.006 g CO<sub>2</sub>e per first visit from operational energy only, excluding hardware.</p>
+        <h3 style="margin-top:4mm">Delivery and learning</h3>
+        <p>All four course milestones were completed on time. After beta feedback, the team modularized the backend, moved weekly summaries to the server, added weather context, and redesigned the interface.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:5mm">What we learned</h3>
     <div class="grid">
-      <div class="card"><h4>Daily check-in</h4><p>Record sleep hours, glasses of water, minutes of movement, and mood. Every field is optional, but at least one habit is required.</p></div>
-      <div class="card"><h4>Dashboard</h4><p>Tracking progress gives 25 points for each habit recorded. It measures how complete the entry is, not the user's health.</p></div>
-      <div class="card"><h4>Weekly insights</h4><p>Averages, days recorded, and the most common mood for the seven days ending on the selected date, plus a bar chart. The server calculates them.</p></div>
-      <div class="card"><h4>Missions and weather</h4><p>Choose one small action (sleep, water, or movement) and mark it as done. A weather card suggests a walk outside or stretching at home.</p></div>
-      <div class="card"><h4>History</h4><p>Every saved day can be edited or deleted.</p></div>
-      <div class="card"><h4>Resources</h4><p>Links to official IMSS guidance on sleep, hydration, and mental health.</p></div>
+      <div class="card"><h3>Data needs careful meaning</h3><p>A blank is not zero; dates and values need server-side validation.</p></div>
+      <div class="card"><h3>Small parts are easier to explain</h3><p>Separating routes, models and validation made the backend easier to review.</p></div>
+      <div class="card"><h3>AI still needs review</h3><p>AI sped up development when each result was checked and tested by the team.</p></div>
+      <div class="card"><h3>Next steps</h3><p>Private accounts, personal data export, automated checks, and measured effort estimates.</p></div>
     </div>
-
-    <h3>How it works</h3>
-    <p>The page (HTML, CSS, Bootstrap, and JavaScript) sends JSON with <code>fetch</code> to an <strong>Express</strong> server. The server validates every field and stores one record per date in <strong>MongoDB Atlas</strong> with Mongoose. It also calls the <strong>Open-Meteo</strong> weather API. The app is deployed on <strong>Vercel</strong>, which publishes every push to the main branch.</p>
-    <p>The backend is split by responsibility: <code>config/</code> (database connection), <code>models/</code> (data shape), <code>routes/</code> (check-ins and weather), <code>utils/</code> (validation), and <code>middlewares/</code> (404 and errors). <code>server.js</code> only connects these parts.</p>
-
-    <h3>Design options we evaluated</h3>
-    <table>
-      <tr><th>Decision</th><th>Options</th><th>Choice and reason</th></tr>
-      <tr><td>Platform</td><td>Native mobile app · Responsive website</td><td><strong>Website:</strong> no installation, works on phones, tablets, and computers, and uses the technologies of the course.</td></tr>
-      <tr><td>Storage</td><td>Browser storage · JSON file on the server · Cloud database</td><td><strong>MongoDB Atlas:</strong> data survives reloads, restarts, and deployments. A JSON file is lost on serverless hosting.</td></tr>
-      <tr><td>Users</td><td>Private accounts · Shared demo</td><td><strong>Shared demo with fictional data</strong> for the beta. Real accounts would store sensitive health data, which requires express consent and a privacy notice under Mexican law (section 03).</td></tr>
-      <tr><td>Weekly summary</td><td>Calculated in the browser · Calculated on the server</td><td><strong>Server:</strong> one range query returns only seven days, and every device gets the same result.</td></tr>
-      <tr><td>Hosting</td><td>Render · Vercel</td><td><strong>Vercel:</strong> it deploys on every push and runs the server only when a request arrives.</td></tr>
-    </table>
-
-    <h3>What makes it different from a conventional tracker</h3>
-    <ul>
-      <li><strong>An empty day is not a zero.</strong> Averages only use the days that have data, so a missing record never lowers the result. Zero is also a valid value; for example, "0 glasses" is different from "not recorded".</li>
-      <li><strong>Completeness, not a health score.</strong> The progress number only rewards recording, so a "Low" mood still counts as a valid entry instead of a failure.</li>
-      <li><strong>Small missions instead of big goals:</strong> one concrete action per day.</li>
-      <li><strong>Context-aware suggestions.</strong> The movement mission adapts to the real weather: rain or storm suggests stretching at home, and heat suggests shade and extra water.</li>
-    </ul>
-  </section>
-
-  <!-- 2. Tools and limits -->
-  <section class="section">
-    <div class="eyebrow">02 · Tools and the limits of technology</div>
-    <h2>New tools for the problem, and their limits</h2>
-    <div class="tags"><span class="tag">RA5 · CD3</span></div>
-
-    <h3>Tools we built</h3>
-    <div class="grid">
-      <div class="card"><h4>Weekly summary engine</h4><p><code>GET /api/check-ins/summary?date=</code> finds the seven calendar days in MongoDB with one range query. It returns averages, days recorded, the most common mood (ties included), and habits per day.</p></div>
-      <div class="card"><h4>Weather-aware missions</h4><p><code>GET /api/weather</code> asks Open-Meteo for temperature, weather code, sunrise, and sunset. It turns them into a suggestion and has an 8-second timeout so the page never waits forever.</p></div>
-      <div class="card"><h4>Server-side validation</h4><p>It rejects impossible dates (February 30), negative or excessive values, wrong types, and duplicate dates. It returns clear messages with the correct HTTP code (400, 404, 409).</p></div>
-      <div class="card"><h4>Live deployment</h4><p>Vercel builds every push to main and reports its status on each GitHub commit.</p></div>
-    </div>
-
-    <h3>Tools we propose next</h3>
-    <ul>
-      <li><strong>Accounts and personal reports:</strong> each user gets private records and a monthly report of their own patterns, built on the summary engine.</li>
-      <li><strong>More things to track,</strong> such as screen time before bed or study breaks, for better and more personal suggestions.</li>
-      <li><strong>Weather at the user's location,</strong> requested from the browser only with the user's permission.</li>
-      <li><strong>Data export</strong> as a JSON or CSV file, using the existing <code>GET /api/check-ins</code> route.</li>
-      <li><strong>Optional wearable import</strong> (sleep and steps) to reduce typing.</li>
-    </ul>
-
-    <h3>Limitations we recognize</h3>
-    <ul>
-      <li><strong>Self-reported data:</strong> the app only knows what the user types, so the results are only as accurate as the input.</li>
-      <li><strong>No medical validity:</strong> Nappy does not diagnose or recommend treatment, and its input limits (for example, sleep 0–24 h) are technical, not health targets.</li>
-      <li><strong>Shared demo:</strong> every visitor sees the same data, so it cannot hold private information yet.</li>
-      <li><strong>Free infrastructure:</strong> the free Atlas cluster pauses after 30 days without connections, and while it is paused the API answers 503. Serverless functions can also have a slower first request.</li>
-      <li><strong>External dependency:</strong> the weather depends on Open-Meteo, and the location is fixed to Guadalajara.</li>
-      <li><strong>AI-assisted development:</strong> AI tools sped up the work, but every change still needed human review and testing, as documented in our prompt logs.</li>
-    </ul>
-  </section>
-
-  <!-- 3. Health and safety regulations -->
-  <section class="section">
-    <div class="eyebrow">03 · Health, public safety, and regulations</div>
-    <h2>Designed around current rules</h2>
-    <div class="tags"><span class="tag">RA3 · CD3</span></div>
-
-    <h3>Personal data protection (Mexico)</h3>
-    <p>The <strong>Ley Federal de Protección de Datos Personales en Posesión de los Particulares</strong> (new law, DOF 20-03-2025; last reform DOF 14-11-2025) applies to any private party that handles personal data. Its authority is the <em>Secretaría Anticorrupción y Buen Gobierno</em> (Art. 2, fr. XV).</p>
-    <table>
-      <tr><th>What the law says</th><th>How Nappy applies it</th></tr>
-      <tr><td><strong>Art. 2, fr. VI:</strong> data that can reveal a person's present or future <em>state of health</em> is <em>sensitive personal data</em>.</td><td>We treat sleep, movement, and mood as potentially sensitive health data, so the beta does <strong>not</strong> collect real personal data.</td></tr>
-      <tr><td><strong>Art. 8:</strong> sensitive data requires the holder's <em>express and written consent</em>.</td><td>The beta has no accounts and shows a clear notice: "This is a shared classroom demo using fictional data… Do not enter personal information." Real accounts will require an explicit consent step first.</td></tr>
-      <tr><td><strong>Arts. 14–16:</strong> people must be informed through a <em>privacy notice</em>.</td><td>A privacy notice is a requirement before any version with real users.</td></tr>
-      <tr><td><strong>Art. 18:</strong> administrative, technical, and physical security measures.</td><td>The database credentials live only in environment variables and are never committed. The server builds each record field by field instead of saving raw input, and the site uses HTTPS. Error messages never expose internal details.</td></tr>
-      <tr><td><strong>ARCO rights</strong> (access, rectification, cancellation, opposition).</td><td>The history already lets users view, edit, and delete records, and a future export tool will cover access.</td></tr>
-    </table>
-
-    <h3>Not a medical device</h3>
-    <p>COFEPRIS's guide for registering medical devices treats software as a medical device when it has a <em>medical purpose</em>, such as diagnosis, prevention, monitoring, or treatment of a disease. Nappy is a general well-being and habit-awareness tool. It makes no diagnosis, states this in the project proposal, and points users to professional resources (IMSS) instead of giving medical advice. Our next step is to show the same statement in the interface.</p>
-
-    <h3>Health guidance and accessibility</h3>
-    <ul>
-      <li>The <strong>WHO 2020 guidelines</strong> recommend 150–300 minutes a week of moderate physical activity for adults aged 18–64. They support the movement mission: a 10-minute walk is a small, safe step toward that range.</li>
-      <li>The interface follows <strong>WCAG 2.2</strong> (W3C Recommendation, 5 Oct 2023) basics: every input has a label, status messages use <code>aria-live</code>, buttons work with the keyboard, and the layout works at phone width.</li>
-      <li><strong>Honest design:</strong> success is only shown after the server confirms the save, and nothing presents demo numbers as real health results.</li>
-    </ul>
-  </section>
-
-  <!-- 4. Cost and feasibility -->
-  <section class="section">
-    <div class="eyebrow">04 · Cost, feasibility, and whole-of-life cost</div>
-    <h2>What Nappy costs over three years</h2>
-    <div class="tags"><span class="tag">RA3 · CD3</span><span class="tag">RA6 · CD2</span></div>
-
-    <p>We estimated the cost of the whole life of the product, from building and running it to maintaining it and shutting it down, in three scenarios. Prices come from the official pages (December 2026). We used 1 USD ≈ 19.7 MXN, an approximate rate.</p>
-
-    <table>
-      <tr><th>Item</th><th class="num">A. Classroom demo (today)</th><th class="num">B. Public, non-commercial, with accounts</th><th class="num">C. Commercial service</th></tr>
-      <tr><td>Hosting (Vercel)</td><td class="num">Hobby $0</td><td class="num">Hobby $0</td><td class="num">Pro $20/mo</td></tr>
-      <tr><td>Database (MongoDB Atlas)</td><td class="num">Free $0</td><td class="num">Flex from $8/mo</td><td class="num">M10 ≈ $56.94/mo</td></tr>
-      <tr><td>Weather API (Open-Meteo)</td><td class="num">Free $0</td><td class="num">Free $0</td><td class="num">Standard ≈ €29/mo*</td></tr>
-      <tr><td>Domain (.com)</td><td class="num">not needed</td><td class="num">≈ $11/yr</td><td class="num">≈ $11/yr</td></tr>
-      <tr><td>Code hosting (GitHub)</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr>
-      <tr><th>3-year operating cost</th><th class="num">$0</th><th class="num">≈ $321 (≈ 6,300 MXN)</th><th class="num">≈ $2,803 + €1,044</th></tr>
-    </table>
-    <p class="small">* Open-Meteo does not show prices on its public pricing page. The figure comes from secondary sources and must be confirmed with Open-Meteo.</p>
-
-    <h3>Life-cycle stages</h3>
-    <ul>
-      <li><strong>Build:</strong> two students over one semester (27 Aug – 3 Dec 2026) using only free tools: VS Code, GitHub, Node.js, and the free tiers of Vercel and Atlas. Team time is the main cost of this stage.</li>
-      <li><strong>Operate:</strong> $0 today. The free plans cover our use: Vercel Hobby includes 1M function invocations and 100 GB of transfer, Atlas Free includes 0.5 GB of storage, and Open-Meteo allows 10,000 calls a day for non-commercial use.</li>
-      <li><strong>Maintain:</strong> keep dependencies updated (for example, an <code>npm audit fix</code> moved Mongoose from 9.11.3 to 9.13.1 to fix a reported vulnerability) and reactivate the Atlas cluster if it pauses.</li>
-      <li><strong>End of life:</strong> export the records, delete the Atlas cluster and the Vercel project. This costs nothing and releases the resources.</li>
-    </ul>
-
-    <div class="note"><strong>Feasibility:</strong> Nappy is financially viable as a student and non-commercial project at <strong>zero operating cost</strong>. A public version with real accounts costs about <strong>$107 a year</strong> (≈ 2,100 MXN). Only a commercial launch needs paid plans: Vercel's Hobby terms limit it to "personal or non-commercial use", and Open-Meteo's free API is non-commercial.</div>
-  </section>
-
-  <!-- 5. Sustainability -->
-  <section class="section">
-    <div class="eyebrow">05 · Resource efficiency, reuse, and net-zero carbon</div>
-    <h2>A light product by design</h2>
-    <div class="tags"><span class="tag">RA6 · CD2</span></div>
-
-    <h3>Efficient use of resources</h3>
-    <p>We measured the live site. A first visit transfers about <strong>62 KB compressed</strong>, including Bootstrap: HTML 3.2 KB, our CSS 1.1 KB, our JavaScript 3.2 KB, Bootstrap CSS 30.9 KB, and Bootstrap JS 23.7 KB. The median mobile home page in 2025 weighed <strong>2,559 KB</strong> (HTTP Archive Web Almanac), so Nappy is about <strong>2.4%</strong> of a typical page.</p>
-    <ul>
-      <li>No images or videos: icons and charts are text and CSS. The seven-day chart is made of plain bars, with no chart library.</li>
-      <li>The weekly summary asks MongoDB only for seven days instead of the whole history.</li>
-      <li>One database connection is shared by all requests instead of opening a new one each time.</li>
-      <li>The server runs as on-demand serverless functions, so it uses compute only when someone makes a request.</li>
-      <li>Atlas Free has 0.5 GB of storage. One check-in is a few hundred bytes, so storage will not become a constraint.</li>
-    </ul>
-
-    <h3>Reuse</h3>
-    <ul>
-      <li>We reuse open-source libraries (Bootstrap, Express, Mongoose, axios) instead of rewriting them, and a public weather service instead of building our own data source.</li>
-      <li>In the code, one validation module serves both creating and editing a record, and one model serves every route.</li>
-      <li>The repository is public, so other students can reuse the structure and the code.</li>
-    </ul>
-
-    <h3>Toward net-zero carbon</h3>
-    <ul>
-      <li><strong>Infrastructure:</strong> our database runs on AWS (Oregon). Amazon reports matching 100% of the electricity it consumed with renewable energy in 2023, and again in 2025. Under The Climate Pledge, it targets net-zero carbon by 2040. MongoDB reports a net-zero target for 2050. We found no verified public carbon statement from Vercel.</li>
-      <li><strong>Estimate:</strong> with the Sustainable Web Design Model v4 operational intensities (0.055 + 0.059 + 0.080 = 0.194 kWh per GB) and a global grid of 494 gCO<sub>2</sub>e/kWh, one first visit uses about 0.000012 kWh, or <strong>≈ 0.006 g CO<sub>2</sub>e</strong>. That is about 6 g for 1,000 visits. This is an operational estimate only; it does not include the embodied emissions of hardware.</li>
-      <li><strong>Our commitments:</strong> keep the page without heavy media and keep the database queries narrow. Delete unused clusters and deployments. In paid tiers, prefer cloud regions with low-carbon electricity, and measure with the provider's carbon reporting tools.</li>
-    </ul>
-  </section>
-
-  <!-- 6. Project management -->
-  <section class="section">
-    <div class="eyebrow">06 · Project management and progress tracking</div>
-    <h2>Planned versus actual</h2>
-    <div class="tags"><span class="tag">RA10 · CD2</span></div>
-
-    <h3>Organization</h3>
-    <ul>
-      <li><strong>Roles:</strong> both members worked on the proposal and the prototype. For the final version, Álvaro led the backend (structure, database, third-party API, and tests) and Néstor led the UI redesign (fonts, section layout, mobile version, and real resource links).</li>
-      <li><strong>Scope control:</strong> the beta plan (<code>PLAN_BETA.md</code>) set a nine-step work order and an explicit "out of scope" list. Login, notifications, and wearables stayed out, so the core flow was finished first: record, store, query, and show.</li>
-      <li><strong>Decisions and risks:</strong> we chose a shared demo instead of accounts to avoid storing sensitive data. We kept the database credentials out of Git, gave the weather API a timeout so its failure cannot break the page, and documented that the Atlas cluster can pause.</li>
-      <li><strong>Feedback loop:</strong> after the beta review, we turned the professor's comments into tasks. The backend was monolithic, MongoDB could be improved, there was no third-party API, the live link and reflections were missing, and the design was basic. We split the tasks between the two of us and completed them before the final delivery.</li>
-    </ul>
-
-    <h3>Schedule: planned (course deadlines) vs. actual (repository evidence)</h3>
-    <table>
-      <tr><th>Milestone</th><th>Planned</th><th>Actual</th><th>Status and notes</th></tr>
-      <tr><td>Project proposal</td><td>27 Aug, 15:59</td><td>27 Aug (proposal file dated 13:01)</td><td><span class="ok">On time.</span> Added to the repository on 10 Sep.</td></tr>
-      <tr><td>Prototype</td><td>10 Sep, 15:59</td><td>10 Sep, 07:47 (first commit "Publish Nappy wellness site")</td><td><span class="ok">On time,</span> about 8 h early. It was a static front end; Prompt Log 01 was added the same day.</td></tr>
-      <tr><td>Beta version</td><td>24 Oct, 09:00</td><td>23 Oct, 13:35 (backend commit); Vercel deploy succeeded 23 Oct, 21:37</td><td><span class="ok">On time.</span> Deviations from the plan: Vercel replaced Render, the weekly summary ran in the browser instead of the planned server route, and the live link was not in the documentation.</td></tr>
-      <tr><td>Final delivery</td><td>3 Dec</td><td>2 Dec, 14:36 (backend upgrade) · 2 Dec, 18:53 (UI redesign) · 3 Dec (this document)</td><td><span class="ok">On time.</span> It closed the beta deviations: summary route on the server, modular backend, third-party API, and live link documented.</td></tr>
-    </table>
-
-    <h3>Tools used to track progress</h3>
-    <div class="grid">
-      <div class="card"><h4>GitHub</h4><p>The commit history gives dated evidence of every change and who made it. We used it to build the table above.</p></div>
-      <div class="card"><h4>Vercel deployment checks</h4><p>Every commit shows a deployment status (pending → success) on GitHub, so we knew in real time whether the live site matched the latest code.</p></div>
-      <div class="card"><h4>Beta plan and checklists</h4><p><code>PLAN_BETA.md</code> lists the work order, the minimum tests, and what was out of scope. We compared what we built against it.</p></div>
-      <div class="card"><h4>Prompt and test logs</h4><p>Logs 01–03 record each milestone, how we used AI, and the observed test results. For example, every route was checked for 200, 201, 400, 404, and 409 responses.</p></div>
-    </div>
-
-    <h3>Achievements and opportunities</h3>
-    <ul>
-      <li><strong>Achieved:</strong> all four deliveries were on time. The app is deployed with a persistent database, every route has server-side validation and was tested, a third-party API is integrated, and the design is responsive.</li>
-      <li><strong>Opportunities:</strong> estimate effort in hours for each task (we only tracked deadlines), add automated tests that run on every push, and use a task board to see real progress against estimated progress between deadlines.</li>
-    </ul>
-  </section>
-
-  <!-- 7. Reflection -->
-  <section class="section">
-    <div class="eyebrow">07 · Reflection</div>
-    <h2>What we learned</h2>
-    <ul>
-      <li><strong>Connecting MongoDB Atlas</strong> taught us to tell an authentication error apart from invalid input or a paused cluster. We also learned to keep credentials out of the code.</li>
-      <li><strong>Validating data</strong> taught us that an empty field is not zero, that dates must be real calendar days, and that the server must validate even when the form already has limits.</li>
-      <li><strong>Organizing the backend</strong> into small files made it easier to read, test, and explain.</li>
-      <li><strong>Using AI as a support tool</strong> worked best when we gave clear direction and reviewed and tested every result ourselves.</li>
-    </ul>
-  </section>
-
-  <!-- References -->
-  <section class="section">
-    <div class="eyebrow">References</div>
+    <h3 style="margin-top:4mm">Selected references</h3>
     <ul class="refs">
-      <li>Ley Federal de Protección de Datos Personales en Posesión de los Particulares, DOF 20-03-2025, last reform 14-11-2025. https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf</li>
-      <li>COFEPRIS. Guía para la obtención del Registro Sanitario de Dispositivos Médicos. https://www.gob.mx/cms/uploads/attachment/file/910280/Gu_a_para_la_obtenci_n_del_Registro_Sanitario_de_Dispositivos_M_dicos.pdf</li>
-      <li>World Health Organization (2020). Guidelines on physical activity and sedentary behaviour. https://www.who.int/news/item/25-11-2020-every-move-counts-towards-better-health-says-who</li>
-      <li>W3C (2023). Web Content Accessibility Guidelines (WCAG) 2.2. https://www.w3.org/TR/2023/REC-WCAG22-20231005/</li>
-      <li>Vercel pricing and terms (Hobby: personal or non-commercial use). https://vercel.com/pricing · https://vercel.com/legal/terms</li>
-      <li>MongoDB Atlas pricing and free cluster limits. https://www.mongodb.com/pricing · https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/</li>
-      <li>Open-Meteo pricing and terms. https://open-meteo.com/en/pricing · https://open-meteo.com/en/terms</li>
-      <li>Amazon Sustainability (renewable energy, The Climate Pledge). https://sustainability.aboutamazon.com/</li>
-      <li>MongoDB Sustainability. https://www.mongodb.com/company/sustainability</li>
-      <li>Sustainable Web Design Model v4. https://sustainablewebdesign.org/estimating-digital-emissions/</li>
-      <li>HTTP Archive, Web Almanac 2025: Page Weight. https://almanac.httparchive.org/en/2025/page-weight</li>
+      <li>Mexico, LFPDPPP (DOF, 2025) · diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf</li>
+      <li>WHO, Guidelines on Physical Activity and Sedentary Behaviour (2020) · who.int/news/item/25-11-2020-every-move-counts-towards-better-health-says-who</li>
+      <li>W3C, WCAG 2.2 (2023) · w3.org/TR/WCAG22/ · COFEPRIS, Medical Device Registration Guide · gob.mx/cofepris</li>
+      <li>Vercel pricing and terms · vercel.com/pricing · Open-Meteo pricing · open-meteo.com/en/pricing</li>
     </ul>
-  </section>
+  </div>
+</section>
 
-  <footer>Nappy · Group 6 · Néstor Ramírez and Álvaro Pérez · December 2026</footer>
-</main>
 </body>
 </html>
