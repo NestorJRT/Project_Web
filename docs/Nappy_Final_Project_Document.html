@@ -49,6 +49,8 @@
   .page-content { padding:4mm 0 10mm; }
   .project-name { color:var(--navy); font-size:26pt; line-height:1.1; font-weight:800; letter-spacing:-.7pt; margin:0 0 1.5mm; }
   .authors { color:var(--muted); font-size:10pt; margin:0 0 5mm; }
+  .grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; margin-bottom:4mm; }
+  .timeline span { display:block; color:var(--muted); }
   .keep { break-inside:avoid; }
   @page { size:A4; margin:12mm; }
   @media print {
@@ -130,12 +132,55 @@
       <div class="card"><h3>AI still needs review</h3><p>AI sped up development when each result was checked and tested by the team.</p></div>
       <div class="card"><h3>Next steps</h3><p>Private accounts, personal data export, automated checks, and measured effort estimates.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="page-content">
+    <h3>From build to shutdown</h3>
+    <div class="flow"><div class="step">Build</div><span class="arrow">›</span><div class="step">Operate</div><span class="arrow">›</span><div class="step">Maintain</div><span class="arrow">›</span><div class="step">End of life</div></div>
+    <div class="grid-4">
+      <div class="card"><span class="num">01</span><h3>Build</h3><p>Two students, one semester (27 Aug – 3 Dec), free tools only. Team time was the main cost.</p></div>
+      <div class="card"><span class="num">02</span><h3>Operate</h3><p>$0 today. The free plans of Vercel, Atlas and Open-Meteo cover classroom use.</p></div>
+      <div class="card"><span class="num">03</span><h3>Maintain</h3><p>Keep packages updated (npm audit moved Mongoose to 9.13.1) and resume Atlas if it pauses.</p></div>
+      <div class="card"><span class="num">04</span><h3>End of life</h3><p>Export the records, then delete the Atlas cluster and the Vercel project. No cost.</p></div>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3>Reuse</h3>
+        <ul class="list">
+          <li>Open-source libraries (Bootstrap, Express, Mongoose, axios) instead of writing our own.</li>
+          <li>A public weather service instead of collecting weather data.</li>
+          <li>One validation module for creating and editing, and one model for every route.</li>
+          <li>The repository is public, so other students can reuse its structure.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Toward net-zero</h3>
+        <ul class="list">
+          <li>The database runs on AWS, which reports matching its electricity with renewable energy and targets net-zero by 2040. MongoDB targets 2050. We found no verified statement from Vercel.</li>
+          <li>We keep the page light, query only seven days, and delete unused clusters and deployments.</li>
+          <li>On paid plans, we would pick low-carbon regions and use the provider's carbon reports.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:4mm">Planned vs. actual</h3>
+    <div class="timeline">
+      <div><b>Proposal</b><span>Planned 27 Aug</span>Delivered 27 Aug</div>
+      <div><b>Prototype</b><span>Planned 10 Sep</span>Delivered 10 Sep, 07:47</div>
+      <div><b>Beta</b><span>Planned 24 Oct</span>Delivered 23 Oct, live on Vercel that night</div>
+      <div><b>Final</b><span>Planned 3 Dec</span>Delivered 2 Dec (app) and 3 Dec (document)</div>
+    </div>
+    <p>Planned dates are the course deadlines; actual dates come from the GitHub history. The beta changed two things from the plan: Vercel replaced Render, and the weekly summary ran in the browser. The final version moved the summary to the server.</p>
+    <div class="callout"><p><b>How we tracked it:</b> GitHub commits, Vercel deploy checks on every push, the beta plan checklist and our prompt logs. Next time we would also estimate hours per task.</p></div>
     <h3 style="margin-top:4mm">Selected references</h3>
     <ul class="refs">
       <li>Mexico, LFPDPPP (DOF, 2025) · diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf</li>
       <li>WHO, Guidelines on Physical Activity and Sedentary Behaviour (2020) · who.int/news/item/25-11-2020-every-move-counts-towards-better-health-says-who</li>
       <li>W3C, WCAG 2.2 (2023) · w3.org/TR/WCAG22/ · COFEPRIS, Medical Device Registration Guide · gob.mx/cofepris</li>
       <li>Vercel pricing and terms · vercel.com/pricing · Open-Meteo pricing · open-meteo.com/en/pricing</li>
+      <li>Amazon Sustainability · sustainability.aboutamazon.com · MongoDB Sustainability · mongodb.com/company/sustainability</li>
+      <li>Sustainable Web Design Model v4 · sustainablewebdesign.org/estimating-digital-emissions/</li>
     </ul>
   </div>
 </section>
